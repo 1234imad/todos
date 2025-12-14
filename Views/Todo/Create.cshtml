@@ -1,0 +1,16 @@
+﻿@model TodoVM
+
+<form method="post">
+    <input asp-for="Libelle" class="form-control" placeholder="Libelle" />
+    <textarea asp-for="Description" class="form-control mt-2"></textarea>
+
+    <select asp-for="State" class="form-control mt-2">
+        <option>ToDo</option>
+        <option>Doing</option>
+        <option>Done</option>
+    </select>
+
+    <input asp-for="DateLimite" type="date" class="form-control mt-2" />
+
+    <button class="btn btn-primary mt-2">Ajouter</button>
+</form>

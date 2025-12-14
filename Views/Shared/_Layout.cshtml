@@ -1,0 +1,84 @@
+﻿@{
+    var theme = ViewData["Theme"] as string ?? "light";
+    var lastLogin = ViewData["LastLogin"] as string;
+    var role = ViewData["Role"] as string;
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - todos</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="@theme">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-3">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">Todos</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    @if (role == "Admin")
+                    {
+                        <li class="nav-item">
+                            <a class="btn btn-warning me-2"
+                               asp-controller="Todo"
+                               asp-action="Create">
+                                Ajouter une tâche
+                            </a>
+                        </li>
+                    }
+                </ul>
+
+                @if (!string.IsNullOrEmpty(lastLogin))
+                {
+                    <span class="navbar-text me-3">
+                        Dernière connexion : @lastLogin
+                    </span>
+                }
+
+                <a class="btn btn-secondary me-2"
+                   asp-controller="Home"
+                   asp-action="ToggleTheme">
+                    Changer thème
+                </a>
+
+                @if (!string.IsNullOrEmpty(role))
+                {
+                    <a class="btn btn-danger"
+                       asp-controller="User"
+                       asp-action="Logout">
+                        Logout
+                    </a>
+                }
+                else
+                {
+                    <a class="btn btn-primary"
+                       asp-controller="User"
+                       asp-action="Login">
+                        Login
+                    </a>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
